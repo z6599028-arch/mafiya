@@ -1,0 +1,1933 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NOCTURNE — Ночной город</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg: #09090d;
+        --panel: #121219;
+        --panel2: #191923;
+        --text: #f1edf0;
+        --muted: #92909d;
+        --gold: #c9a66b;
+        --red: #a83243;
+        --border: #302b35;
+        --green: #719b83;
+        --shadow: 0 25px 80px #0008;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--text);
+        background:
+          radial-gradient(ellipse at 50% -20%, #39202c 0%, transparent 48%),
+          radial-gradient(ellipse at 100% 100%, #211823 0%, transparent 35%),
+          var(--bg);
+        font-family: Manrope, sans-serif;
+      }
+
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+
+      header {
+        height: 76px;
+        padding: 0 max(22px, calc((100% - 1100px) / 2));
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--border);
+        background: #09090ddd;
+        position: relative;
+        z-index: 5;
+        backdrop-filter: blur(16px);
+      }
+
+      .logo {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 27px;
+        font-weight: 700;
+        letter-spacing: 5px;
+      }
+
+      .logo span {
+        color: var(--gold);
+      }
+
+      .theme {
+        width: 42px;
+        height: 42px;
+        border: 1px solid var(--border);
+        background: var(--panel);
+        color: var(--gold);
+        border-radius: 50%;
+        cursor: pointer;
+      }
+
+      main {
+        width: min(100% - 32px, 1000px);
+        margin: auto;
+        padding: 40px 0 80px;
+      }
+
+      .panel {
+        background: linear-gradient(145deg, #17151d, #101017);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: clamp(20px, 4vw, 34px);
+        margin: 18px 0;
+        box-shadow: var(--shadow);
+        animation: appear 0.4s ease;
+      }
+
+      @keyframes appear {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: "Cormorant Garamond", serif;
+        margin: 0 0 14px;
+      }
+
+      h1 {
+        font-size: clamp(42px, 8vw, 76px);
+        line-height: 1;
+        text-align: center;
+      }
+
+      h2 {
+        font-size: 30px;
+      }
+      h3 {
+        font-size: 24px;
+      }
+
+      p {
+        line-height: 1.7;
+      }
+
+      .subtitle {
+        color: var(--muted);
+        text-align: center;
+        line-height: 1.8;
+      }
+
+      .eyebrow {
+        text-align: center;
+        color: var(--gold);
+        letter-spacing: 5px;
+        font-size: 11px;
+        margin: 18px 0;
+      }
+
+      .hero {
+        text-align: center;
+        padding: 40px 0 28px;
+      }
+
+      .hero-symbol {
+        font-size: 50px;
+        color: var(--gold);
+        margin-bottom: 18px;
+        text-shadow: 0 0 35px #c9a66b55;
+      }
+
+      .hero h1 span {
+        color: var(--gold);
+      }
+
+      .mode-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 30px;
+      }
+
+      .mode-card {
+        position: relative;
+        overflow: hidden;
+        min-height: 220px;
+        padding: 26px;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        background: linear-gradient(145deg, #211a24, #111118);
+        cursor: pointer;
+        transition: 0.25s;
+        text-align: left;
+        color: var(--text);
+      }
+
+      .mode-card:hover {
+        border-color: var(--gold);
+        transform: translateY(-5px);
+        box-shadow: 0 15px 45px #0007;
+      }
+
+      .mode-card .symbol {
+        font-size: 38px;
+        margin-bottom: 22px;
+      }
+
+      .mode-card h2 {
+        margin-bottom: 8px;
+      }
+      .mode-card p {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .mode-card .tag {
+        color: var(--gold);
+        font-size: 10px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+
+      input,
+      select {
+        width: 100%;
+        background: #0c0c12;
+        border: 1px solid var(--border);
+        border-radius: 11px;
+        padding: 14px;
+        color: var(--text);
+        outline: none;
+        margin: 7px 0 14px;
+      }
+
+      input:focus,
+      select:focus {
+        border-color: var(--gold);
+      }
+
+      label {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+        margin-top: 12px;
+      }
+
+      .btn {
+        border: 1px solid var(--gold);
+        background: linear-gradient(120deg, #8d2638, #511a28);
+        color: white;
+        padding: 14px 18px;
+        width: 100%;
+        border-radius: 11px;
+        cursor: pointer;
+        font-weight: 800;
+        margin: 7px 0;
+        transition: 0.2s;
+      }
+
+      .btn:hover:not(:disabled) {
+        filter: brightness(1.2);
+        transform: translateY(-2px);
+      }
+
+      .btn:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+      }
+
+      .btn.secondary {
+        background: transparent;
+        color: var(--gold);
+      }
+
+      .btn.ghost {
+        background: var(--panel2);
+        border-color: var(--border);
+        color: var(--text);
+      }
+
+      .row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .row > * {
+        flex: 1;
+        min-width: 130px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+        gap: 12px;
+        margin: 18px 0;
+      }
+
+      .player {
+        padding: 15px 10px;
+        min-height: 90px;
+        text-align: center;
+        border: 1px solid var(--border);
+        background: #0c0c12;
+        border-radius: 13px;
+        transition: 0.2s;
+        overflow-wrap: anywhere;
+      }
+
+      .player b {
+        display: block;
+        font-size: 13px;
+      }
+      .player small {
+        display: block;
+        color: var(--muted);
+        margin-top: 7px;
+        font-size: 11px;
+      }
+
+      .player.clickable {
+        cursor: pointer;
+      }
+      .player.clickable:hover {
+        border-color: var(--gold);
+        transform: translateY(-2px);
+      }
+      .player.selected {
+        border-color: var(--gold);
+        box-shadow: 0 0 0 2px #c9a66b22;
+      }
+      .player.dead {
+        opacity: 0.35;
+        filter: grayscale(1);
+      }
+      .player.mate {
+        border-color: var(--red);
+      }
+      .player.you {
+        border-color: var(--gold);
+      }
+
+      .banner {
+        text-align: center;
+        padding: 22px;
+        border-radius: 14px;
+        background: #1b1925;
+        border: 1px solid var(--border);
+        font-family: "Cormorant Garamond", serif;
+        font-size: 30px;
+      }
+
+      .banner.night {
+        color: #c7c7f2;
+        background: #171725;
+      }
+      .banner.day {
+        color: #e8c98a;
+        background: #292016;
+      }
+      .banner.end {
+        color: #f2d4a0;
+        background: #401b25;
+      }
+
+      .code {
+        font-size: clamp(35px, 8vw, 58px);
+        color: var(--gold);
+        text-align: center;
+        letter-spacing: 10px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .role-card {
+        width: min(100%, 280px);
+        height: 210px;
+        margin: 24px auto 12px;
+        perspective: 900px;
+        cursor: pointer;
+      }
+
+      .role-inner {
+        height: 100%;
+        position: relative;
+        transform-style: preserve-3d;
+        transition: transform 0.65s;
+      }
+
+      .role-card.flipped .role-inner {
+        transform: rotateY(180deg);
+      }
+
+      .role-face {
+        position: absolute;
+        inset: 0;
+        backface-visibility: hidden;
+        border-radius: 17px;
+        border: 1px solid var(--gold);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 18px;
+      }
+
+      .role-front {
+        background: repeating-linear-gradient(
+          45deg,
+          #481b29 0 12px,
+          #24131c 12px 24px
+        );
+        color: var(--gold);
+        font-size: 55px;
+      }
+
+      .role-back {
+        background: #17151d;
+        transform: rotateY(180deg);
+      }
+
+      .role-back .emoji {
+        font-size: 40px;
+      }
+      .role-back h3 {
+        color: var(--gold);
+        margin: 8px;
+      }
+      .role-back p {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .note {
+        color: var(--muted);
+        text-align: center;
+        font-size: 12px;
+      }
+
+      .log {
+        max-height: 240px;
+        overflow: auto;
+        border-left: 2px solid var(--gold);
+        padding-left: 15px;
+        color: var(--muted);
+        line-height: 2;
+        font-size: 13px;
+      }
+
+      .counter {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border: 1px solid var(--border);
+        background: #0c0c12;
+        border-radius: 12px;
+        padding: 14px;
+        margin: 12px 0;
+      }
+
+      .counter button {
+        width: 38px;
+        height: 38px;
+        border-radius: 9px;
+        background: var(--panel2);
+        border: 1px solid var(--border);
+        color: var(--gold);
+        cursor: pointer;
+        font-size: 20px;
+      }
+
+      .counter strong {
+        font-size: 23px;
+        color: var(--gold);
+      }
+
+      .toast {
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translate(-50%, -150%);
+        background: #8d2638;
+        color: white;
+        padding: 13px 20px;
+        border-radius: 12px;
+        z-index: 20;
+        transition: 0.3s;
+        max-width: 90%;
+        text-align: center;
+      }
+
+      .toast.show {
+        transform: translate(-50%, 0);
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      .winner {
+        text-align: center;
+        padding: 30px 10px;
+      }
+
+      .winner .big {
+        font-size: 65px;
+      }
+      .winner h1 {
+        font-size: 48px;
+        color: var(--gold);
+      }
+
+      @media (max-width: 650px) {
+        main {
+          padding-top: 20px;
+        }
+        .mode-grid {
+          grid-template-columns: 1fr;
+        }
+        .mode-card {
+          min-height: 175px;
+        }
+        .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        header {
+          height: 65px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="logo">NOCTURNE <span>✦</span></div>
+      <button class="theme" onclick="toggleTheme()">☾</button>
+    </header>
+
+    <main id="app"></main>
+    <div class="toast" id="toast"></div>
+
+    <script>
+      const $ = (s) => document.querySelector(s);
+      const esc = (s) =>
+        String(s).replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+
+      const ROLES = {
+        mafia: [
+          "🕶️",
+          "Мафия",
+          "Вы действуете вместе с мафией. Ночью выбирайте цель.",
+        ],
+        doctor: [
+          "🩺",
+          "Доктор",
+          "Каждую ночь выбирайте игрока, которого хотите защитить.",
+        ],
+        sheriff: [
+          "🔎",
+          "Комиссар",
+          "Ночью проверяйте игроков. Результат доступен только вам.",
+        ],
+        maniac: [
+          "🌑",
+          "Одиночка",
+          "Вы играете самостоятельно и охотитесь на остальных.",
+        ],
+        civ: [
+          "🕯️",
+          "Мирный житель",
+          "Найдите мафию во время обсуждения и голосования.",
+        ],
+      };
+
+      const WIN_TEXT = {
+        town: "Победа города",
+        mafia: "Победа мафии",
+        maniac: "Победа одиночки",
+      };
+
+      let mode = null;
+      let selected = null;
+      let flipped = false;
+      let state = null;
+      let hostGame = null;
+      let peer = null;
+      let conn = null;
+      let myId = null;
+      let botGame = false;
+      let botTimer = null;
+
+      function toast(message) {
+        const el = $("#toast");
+        el.textContent = message;
+        el.classList.add("show");
+        clearTimeout(toast.timer);
+        toast.timer = setTimeout(() => el.classList.remove("show"), 2800);
+      }
+
+      function randomId() {
+        return (
+          Math.random().toString(36).slice(2, 10) + Date.now().toString(36)
+        );
+      }
+
+      function shuffle(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+      }
+
+      function pick(array) {
+        return array[Math.floor(Math.random() * array.length)];
+      }
+
+      function toggleTheme() {
+        document.documentElement.dataset.theme =
+          document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        toast("Тема изменена");
+      }
+
+      function roleCounts(n) {
+        return {
+          mafia: Math.max(1, Math.floor(n / 6)),
+          doctor: 1,
+          sheriff: 1,
+          maniac: n >= 9 ? 1 : 0,
+        };
+      }
+
+      function makeRoles(n) {
+        const c = roleCounts(n);
+        const roles = [
+          ...Array(c.mafia).fill("mafia"),
+          "doctor",
+          "sheriff",
+          ...Array(c.maniac).fill("maniac"),
+        ];
+        while (roles.length < n) roles.push("civ");
+        return shuffle(roles);
+      }
+
+      function renderHome() {
+        $("#app").innerHTML = `
+    <section class="hero">
+      <div class="hero-symbol">✦</div>
+      <div class="eyebrow">THE CITY NEVER SLEEPS</div>
+      <h1>НОЧНОЙ <span>ГОРОД</span></h1>
+      <p class="subtitle">В этом городе у каждого есть секрет.<br>Кому ты доверишь свою жизнь?</p>
+    </section>
+
+    <section class="panel">
+      <div class="eyebrow">ВЫБЕРИ СВОЮ ИГРУ</div>
+      <div class="mode-grid">
+        <button class="mode-card" onclick="openOnline()">
+          <div class="tag">REAL PLAYERS · 7</div>
+          <div class="symbol">♟</div>
+          <h2>Онлайн-игра</h2>
+          <p>Собери семерых игроков. Создай комнату или подключись по коду.</p>
+        </button>
+
+        <button class="mode-card" onclick="openBots()">
+          <div class="tag">SOLO MODE · 7–27</div>
+          <div class="symbol">🌒</div>
+          <h2>Игра с ботами</h2>
+          <p>Играй один против виртуальных участников. Выбирай размер города.</p>
+        </button>
+      </div>
+    </section>
+  `;
+      }
+
+      function openOnline() {
+        mode = "online";
+        $("#app").innerHTML = `
+    <section class="panel">
+      <div class="eyebrow">REAL MULTIPLAYER</div>
+      <h1>Онлайн-игра</h1>
+      <p class="subtitle">В каждой партии участвуют ровно семь человек.</p>
+
+      <label>Твоё имя</label>
+      <input id="name" maxlength="16" placeholder="Например, Javohir">
+
+      <button class="btn" onclick="createRoom()">Создать комнату</button>
+
+      <div class="eyebrow">ИЛИ ПОДКЛЮЧИТЬСЯ</div>
+      <label>Код комнаты</label>
+      <input id="joinCode" maxlength="6" inputmode="numeric" placeholder="000000">
+      <button class="btn secondary" onclick="joinRoom()">Войти в комнату</button>
+      <button class="btn ghost" onclick="home()">Назад</button>
+    </section>
+  `;
+      }
+
+      function openBots() {
+        mode = "bots";
+        $("#app").innerHTML = `
+    <section class="panel">
+      <div class="eyebrow">SOLO GAME</div>
+      <h1>Город ботов</h1>
+      <p class="subtitle">Выбери количество участников. Ты будешь одним из них.</p>
+
+      <label>Твоё имя</label>
+      <input id="botName" maxlength="16" placeholder="Твоё имя">
+
+      <div class="counter">
+        <button onclick="changeCount(-1)">−</button>
+        <div style="text-align:center">
+          <small class="note">ВСЕГО ИГРОКОВ</small>
+          <strong id="count">7</strong>
+        </div>
+        <button onclick="changeCount(1)">+</button>
+      </div>
+
+      <p class="note" id="roleInfo">1 мафия · 1 доктор · 1 комиссар</p>
+
+      <button class="btn" onclick="startBots()">Начать игру</button>
+      <button class="btn ghost" onclick="home()">Назад</button>
+    </section>
+  `;
+        window.botCount = 7;
+        updateCount();
+      }
+
+      function changeCount(delta) {
+        window.botCount = Math.max(7, Math.min(27, window.botCount + delta));
+        updateCount();
+      }
+
+      function updateCount() {
+        $("#count").textContent = window.botCount;
+        const c = roleCounts(window.botCount);
+        $("#roleInfo").textContent =
+          `${c.mafia} мафия · 1 доктор · 1 комиссар · ${c.maniac} одиночка`;
+      }
+
+      /* =========================
+   BOT GAME
+========================= */
+
+      function startBots() {
+        const n = window.botCount;
+        const name = ($("#botName").value.trim() || "Ты").slice(0, 16);
+        const roles = makeRoles(n);
+
+        botGame = true;
+        mode = "bots";
+        state = {
+          code: "SOLO",
+          phase: "night",
+          day: 1,
+          winner: null,
+          announce: "Город засыпает.",
+          log: ["🌙 Первая ночь. Город погрузился во тьму."],
+          acts: {},
+          votes: {},
+          players: [],
+        };
+
+        for (let i = 0; i < n; i++) {
+          state.players.push({
+            id: "p" + i,
+            name:
+              i === 0
+                ? name
+                : pick([
+                    "Александр",
+                    "Марк",
+                    "Даниил",
+                    "Артём",
+                    "Виктор",
+                    "София",
+                    "Алиса",
+                    "Ева",
+                    "Михаил",
+                    "Дамир",
+                    "Кирилл",
+                    "Леон",
+                    "Эмма",
+                    "Ника",
+                    "Тимур",
+                    "Илья",
+                    "Роман",
+                    "Лиза",
+                    "Максим",
+                    "Олег",
+                    "Анна",
+                    "Денис",
+                    "Мия",
+                    "Саша",
+                    "Эрик",
+                    "Лев",
+                  ]) +
+                  " " +
+                  (i + 1),
+            role: roles[i],
+            alive: true,
+            human: i === 0,
+            checks: [],
+            acted: false,
+          });
+        }
+
+        selected = null;
+        flipped = false;
+        renderBotGame();
+      }
+
+      function alivePlayers() {
+        return state.players.filter((p) => p.alive);
+      }
+
+      function player(id) {
+        return state.players.find((p) => p.id === id);
+      }
+
+      function human() {
+        return state.players[0];
+      }
+
+      function botTarget(bot, candidates) {
+        let options = candidates.filter((p) => p.id !== bot.id);
+        if (!options.length) options = candidates;
+        return pick(options);
+      }
+
+      function botNightActions() {
+        const alive = alivePlayers();
+        const mafia = alive.filter((p) => p.role === "mafia");
+        const doctor = alive.find((p) => p.role === "doctor");
+        const sheriff = alive.find((p) => p.role === "sheriff");
+        const maniac = alive.find((p) => p.role === "maniac");
+
+        const targets = alive.filter((p) => p.role !== "mafia");
+
+        let mafiaTarget = null;
+        if (mafia.length) {
+          const choices = targets.filter((p) => p.alive);
+          if (choices.length) mafiaTarget = pick(choices).id;
+        }
+
+        let saved = null;
+        if (doctor) {
+          const choices = alive.filter((p) => p.id !== doctor.id);
+          if (choices.length) saved = pick(choices).id;
+        }
+
+        let soloTarget = null;
+        if (maniac) {
+          const choices = alive.filter((p) => p.id !== maniac.id);
+          if (choices.length) soloTarget = pick(choices).id;
+        }
+
+        if (sheriff) {
+          const choices = alive.filter((p) => p.id !== sheriff.id);
+          if (choices.length) {
+            const checked = pick(choices);
+            sheriff.checks.push({
+              name: checked.name,
+              mafia: checked.role === "mafia",
+            });
+          }
+        }
+
+        resolveNight(mafiaTarget, saved, soloTarget);
+      }
+
+      function resolveNight(mafiaTarget, saved, soloTarget) {
+        const targets = [...new Set([mafiaTarget, soloTarget].filter(Boolean))];
+        const dead = targets.filter((id) => id !== saved);
+
+        dead.forEach((id) => {
+          const p = player(id);
+          if (p) p.alive = false;
+        });
+
+        let message = dead.length
+          ? "Ночью выбыли: " +
+            dead
+              .map((id) => player(id)?.name)
+              .filter(Boolean)
+              .join(", ") +
+            "."
+          : "Этой ночью никто не выбыл.";
+
+        if (targets.includes(saved))
+          message += " Доктор спас одного из жителей.";
+
+        state.log.push("🌙 " + message);
+        state.announce = message;
+
+        if (!checkWinner()) {
+          state.phase = "day";
+          state.votes = {};
+          state.log.push("☀️ Наступил день. Город начинает обсуждение.");
+        }
+        renderBotGame();
+      }
+
+      function botDayVotes() {
+        const alive = alivePlayers();
+        const mafia = alive.filter((p) => p.role === "mafia");
+        const votes = {};
+
+        alive.forEach((bot) => {
+          if (bot.human) return;
+
+          let candidates = alive.filter((p) => p.id !== bot.id);
+
+          if (bot.role === "mafia") {
+            candidates = candidates.filter((p) => p.role !== "mafia");
+          }
+
+          if (bot.role === "sheriff" && bot.checks.length) {
+            const known = bot.checks.find((c) => c.mafia);
+            if (known) {
+              const target = alive.find((p) => p.name === known.name);
+              if (target) {
+                votes[bot.id] = target.id;
+                return;
+              }
+            }
+          }
+
+          if (!candidates.length) {
+            votes[bot.id] = "skip";
+            return;
+          }
+
+          if (Math.random() < 0.13) {
+            votes[bot.id] = "skip";
+          } else {
+            votes[bot.id] = pick(candidates).id;
+          }
+        });
+
+        resolveDay(votes);
+      }
+
+      function resolveDay(votes) {
+        const tally = {};
+
+        Object.values(votes).forEach((id) => {
+          if (id === "skip") return;
+          tally[id] = (tally[id] || 0) + 1;
+        });
+
+        const max = Math.max(0, ...Object.values(tally));
+        const top = Object.keys(tally).filter((id) => tally[id] === max);
+
+        let message = "Голосование завершилось без исключения.";
+
+        if (max > 0 && top.length === 1) {
+          const out = player(top[0]);
+          if (out) {
+            out.alive = false;
+            message = "Город исключил игрока: " + out.name + ".";
+          }
+        }
+
+        state.log.push("☀️ " + message);
+        state.announce = message;
+
+        if (!checkWinner()) {
+          state.day++;
+          state.phase = "night";
+          state.acts = {};
+          state.votes = {};
+          state.log.push("🌙 Наступила ночь " + state.day + ".");
+          state.announce = "Город засыпает.";
+        }
+
+        selected = null;
+        renderBotGame();
+      }
+
+      function checkWinner() {
+        const alive = alivePlayers();
+        const mafia = alive.filter((p) => p.role === "mafia").length;
+        const solo = alive.some((p) => p.role === "maniac");
+
+        let winner = null;
+
+        if (mafia === 0 && !solo) winner = "town";
+        else if (mafia === 0 && solo && alive.length <= 2) winner = "maniac";
+        else if (mafia > 0 && mafia >= alive.length - mafia) winner = "mafia";
+
+        if (winner) {
+          state.winner = winner;
+          state.phase = "end";
+          state.log.push("🏆 " + WIN_TEXT[winner]);
+          state.announce = WIN_TEXT[winner];
+          return true;
+        }
+        return false;
+      }
+
+      function humanAction(target) {
+        const me = human();
+
+        if (!me.alive) return toast("Ты уже выбыл.");
+        if (state.phase === "night") {
+          if (!["mafia", "doctor", "sheriff", "maniac"].includes(me.role)) {
+            return toast("Твоя роль не совершает ночных действий.");
+          }
+          if (!target) return toast("Выбери игрока.");
+
+          const p = player(target);
+          if (!p || !p.alive) return toast("Этот игрок недоступен.");
+          if (p.id === me.id && me.role !== "doctor")
+            return toast("Нельзя выбрать себя.");
+          if (me.role === "mafia" && p.role === "mafia")
+            return toast("Это твой союзник.");
+
+          if (me.role === "mafia") {
+            const bots = alivePlayers().filter(
+              (p) => !p.human && p.role === "mafia",
+            );
+            bots.forEach((b) => (state.acts[b.id] = target));
+            resolveNight(target, null, null);
+          } else if (me.role === "doctor") {
+            botNightActionsWithHuman(target, "doctor");
+          } else if (me.role === "maniac") {
+            botNightActionsWithHuman(target, "maniac");
+          } else if (me.role === "sheriff") {
+            const bots = alivePlayers().filter((p) => !p.human);
+            const checked = player(target);
+            me.checks.push({
+              name: checked.name,
+              mafia: checked.role === "mafia",
+            });
+            botNightActionsWithHuman(target, "sheriff");
+          }
+        } else if (state.phase === "day") {
+          if (!target) return toast("Выбери игрока.");
+          const p = player(target);
+          if (target !== "skip" && (!p || !p.alive || p.id === me.id)) {
+            return toast("Нельзя голосовать за этого игрока.");
+          }
+
+          const votes = {};
+          votes[me.id] = target;
+
+          alivePlayers()
+            .filter((p) => !p.human)
+            .forEach((bot) => {
+              let candidates = alivePlayers().filter((p) => p.id !== bot.id);
+              if (bot.role === "mafia") {
+                candidates = candidates.filter((p) => p.role !== "mafia");
+              }
+              votes[bot.id] = candidates.length ? pick(candidates).id : "skip";
+            });
+
+          resolveDay(votes);
+        }
+      }
+
+      function botNightActionsWithHuman(target, role) {
+        const alive = alivePlayers();
+        const mafia = alive.filter((p) => p.role === "mafia");
+        const doctor = alive.find((p) => p.role === "doctor");
+        const maniac = alive.find((p) => p.role === "maniac");
+        const sheriff = alive.find((p) => p.role === "sheriff");
+
+        let mafiaTarget = null;
+        if (mafia.length) {
+          const candidates = alive.filter((p) => p.role !== "mafia");
+          if (candidates.length) mafiaTarget = pick(candidates).id;
+        }
+
+        let saved = null;
+        if (doctor) {
+          saved = doctor.human
+            ? target
+            : pick(alive.filter((p) => p.id !== doctor.id)).id;
+        }
+
+        let soloTarget = null;
+        if (maniac) {
+          soloTarget = maniac.human
+            ? target
+            : pick(alive.filter((p) => p.id !== maniac.id)).id;
+        }
+
+        if (sheriff && !sheriff.human) {
+          const choices = alive.filter((p) => p.id !== sheriff.id);
+          if (choices.length) {
+            const checked = pick(choices);
+            sheriff.checks.push({
+              name: checked.name,
+              mafia: checked.role === "mafia",
+            });
+          }
+        }
+
+        if (role === "doctor") saved = target;
+        if (role === "maniac") soloTarget = target;
+
+        resolveNight(mafiaTarget, saved, soloTarget);
+      }
+
+      function renderBotGame() {
+        if (state.phase === "end") {
+          renderEnd();
+          return;
+        }
+
+        const me = human();
+        const role = ROLES[me.role];
+        const night = state.phase === "night";
+        const canNight =
+          night &&
+          me.alive &&
+          ["mafia", "doctor", "sheriff", "maniac"].includes(me.role);
+        const canVote = !night && me.alive;
+
+        $("#app").innerHTML = `
+    <section class="panel">
+      <div class="banner ${state.phase}">
+        ${night ? "🌙 Ночь " + state.day : "☀️ День " + state.day}
+      </div>
+      <p class="subtitle">${esc(state.announce)}</p>
+
+      <div class="role-card ${flipped ? "flipped" : ""}" onclick="flipRole()">
+        <div class="role-inner">
+          <div class="role-face role-front">✦</div>
+          <div class="role-face role-back">
+            <div class="emoji">${role[0]}</div>
+            <h3>${role[1]}</h3>
+            <p>${role[2]}</p>
+          </div>
+        </div>
+      </div>
+      <p class="note">Нажми на карточку, чтобы открыть свою роль.</p>
+
+      <h2>${night ? "Ночная фаза" : "Дневное голосование"}</h2>
+      <p class="note">
+        ${
+          canNight
+            ? "Выбери цель для своего ночного действия."
+            : canVote
+              ? "Выбери, кого город должен исключить."
+              : "Твоя роль сейчас не может совершить действие."
+        }
+      </p>
+
+      <div class="grid">
+        ${state.players
+          .map((p) => {
+            const can =
+              p.alive &&
+              p.id !== me.id &&
+              (canNight || canVote) &&
+              !(me.role === "mafia" && p.role === "mafia");
+            return `
+            <div class="player ${p.alive ? "" : "dead"} ${p.human ? "you" : ""}
+              ${selected === p.id ? "selected" : ""} ${can ? "clickable" : ""}"
+              ${can ? `onclick="selectTarget('${p.id}')"` : ""}>
+              <b>${esc(p.name)}</b>
+              <small>${p.human ? "ТЫ" : p.alive ? "В игре" : "Выбыл"}</small>
+            </div>`;
+          })
+          .join("")}
+      </div>
+
+      ${canVote ? `<button class="btn secondary" onclick="selectSkip()">Воздержаться</button>` : ""}
+
+      ${
+        canNight || canVote
+          ? `
+        <button class="btn" onclick="confirmBotAction()">
+          ${night ? "Подтвердить действие" : "Подтвердить голос"}
+        </button>
+      `
+          : ""
+      }
+
+      ${!me.alive ? `<p class="note">Ты выбыл из игры. Теперь наблюдай за партией.</p>` : ""}
+      <button class="btn ghost" onclick="home()">Выйти в меню</button>
+    </section>
+
+    ${
+      me.checks.length
+        ? `
+      <section class="panel">
+        <h2>🔎 Проверки комиссара</h2>
+        ${me.checks
+          .map(
+            (c) => `
+          <p>${esc(c.name)} — <b>${c.mafia ? "Мафия" : "Не мафия"}</b></p>
+        `,
+          )
+          .join("")}
+      </section>
+    `
+        : ""
+    }
+
+    <section class="panel">
+      <h2>Хроника города</h2>
+      <div class="log">${state.log.map((x) => `<div>${esc(x)}</div>`).join("")}</div>
+    </section>
+  `;
+      }
+
+      function selectTarget(id) {
+        selected = id;
+        renderBotGame();
+      }
+
+      function selectSkip() {
+        selected = "skip";
+        renderBotGame();
+      }
+
+      function confirmBotAction() {
+        if (!selected) return toast("Сначала выбери игрока.");
+        const target = selected;
+        selected = null;
+        humanAction(target);
+      }
+
+      function flipRole() {
+        flipped = !flipped;
+        renderBotGame();
+      }
+
+      function renderEnd() {
+        const roles = state.players
+          .map(
+            (p) => `
+    <div class="player ${p.alive ? "" : "dead"}">
+      <b>${esc(p.name)}</b>
+      <small>${ROLES[p.role][0]} ${ROLES[p.role][1]}</small>
+      <small>${p.alive ? "Остался в игре" : "Выбыл"}</small>
+    </div>
+  `,
+          )
+          .join("");
+
+        const emoji =
+          state.winner === "town"
+            ? "🏙️"
+            : state.winner === "mafia"
+              ? "🕶️"
+              : "🌑";
+
+        $("#app").innerHTML = `
+    <section class="panel winner">
+      <div class="big">${emoji}</div>
+      <div class="eyebrow">THE GAME IS OVER</div>
+      <h1>${WIN_TEXT[state.winner]}</h1>
+      <p class="subtitle">Город больше не хранит секретов.</p>
+      <button class="btn" onclick="openBots()">Новая партия</button>
+      <button class="btn secondary" onclick="home()">Главное меню</button>
+    </section>
+
+    <section class="panel">
+      <h2>Все роли раскрыты</h2>
+      <div class="grid">${roles}</div>
+    </section>
+
+    <section class="panel">
+      <h2>Хроника партии</h2>
+      <div class="log">${state.log.map((x) => `<div>${esc(x)}</div>`).join("")}</div>
+    </section>
+  `;
+      }
+
+      /* =========================
+   ONLINE GAME — 7 PLAYERS
+========================= */
+
+      function createRoom() {
+        if (typeof Peer === "undefined")
+          return toast("PeerJS не загрузился. Проверь интернет.");
+
+        const name = ($("#name").value.trim() || "Создатель").slice(0, 16);
+        const code = String(Math.floor(100000 + Math.random() * 900000));
+        const p = new Peer("nightcity-" + code);
+
+        p.on("open", () => {
+          peer = p;
+          mode = "host";
+          myId = randomId();
+
+          hostGame = {
+            code,
+            host: myId,
+            phase: "lobby",
+            day: 0,
+            players: [
+              {
+                id: myId,
+                name,
+                alive: true,
+                conn: null,
+                checks: [],
+              },
+            ],
+            acts: {},
+            votes: {},
+            log: [],
+            announce: "",
+            winner: null,
+          };
+
+          peer.on("connection", onConnection);
+          broadcast();
+          renderOnlineLobby();
+        });
+
+        p.on("error", (e) => toast("Ошибка соединения: " + e.type));
+      }
+
+      function onConnection(c) {
+        c.on("data", (msg) => {
+          try {
+            if (msg.a === "join") {
+              if (c._player) return;
+              if (hostGame.phase !== "lobby") {
+                c.send({ type: "err", m: "Игра уже началась." });
+                return;
+              }
+              if (hostGame.players.length >= 7) {
+                c.send({ type: "err", m: "Комната уже заполнена." });
+                return;
+              }
+
+              const name = (msg.name || "Игрок").slice(0, 16);
+              const p = {
+                id: randomId(),
+                name,
+                alive: true,
+                conn: c,
+                checks: [],
+              };
+
+              hostGame.players.push(p);
+              c._player = p.id;
+              c.send({ type: "joined", pid: p.id });
+              broadcast();
+            } else if (c._player) {
+              handleOnline({ ...msg, pid: c._player });
+            }
+          } catch (e) {
+            c.send({ type: "err", m: e.message });
+          }
+        });
+
+        c.on("close", () => {
+          if (!hostGame) return;
+          const p = hostGame.players.find((x) => x.conn === c);
+          if (!p) return;
+          if (hostGame.phase === "lobby") {
+            hostGame.players = hostGame.players.filter((x) => x !== p);
+          } else {
+            p.alive = false;
+            hostGame.log.push(p.name + " отключился от игры.");
+            checkOnlineWinner();
+          }
+          broadcast();
+        });
+      }
+
+      function joinRoom() {
+        const code = $("#joinCode").value.trim();
+        if (!/^\d{6}$/.test(code)) return toast("Введи шестизначный код.");
+        if (typeof Peer === "undefined") return toast("PeerJS не загрузился.");
+
+        const name = ($("#name").value.trim() || "Игрок").slice(0, 16);
+        const p = new Peer();
+
+        p.on("open", () => {
+          const c = p.connect("nightcity-" + code, { reliable: true });
+
+          c.on("open", () => c.send({ a: "join", name }));
+
+          c.on("data", (msg) => {
+            if (msg.type === "joined") {
+              peer = p;
+              conn = c;
+              mode = "client";
+              myId = msg.pid;
+            }
+            if (msg.type === "state") {
+              state = msg.s;
+              renderOnline();
+            }
+            if (msg.type === "err") toast(msg.m);
+          });
+
+          c.on("close", () => {
+            toast("Соединение с комнатой потеряно.");
+            home();
+          });
+        });
+
+        p.on("error", (e) => toast("Не удалось подключиться: " + e.type));
+      }
+
+      function onlineView(p) {
+        return {
+          code: hostGame.code,
+          phase: hostGame.phase,
+          day: hostGame.day,
+          winner: hostGame.winner,
+          announce: hostGame.announce,
+          log: hostGame.log,
+          me: {
+            id: p.id,
+            name: p.name,
+            role: p.role,
+            alive: p.alive,
+            host: p.id === hostGame.host,
+            acted: !!(hostGame.phase === "night"
+              ? hostGame.acts[p.id]
+              : hostGame.votes[p.id]),
+            checks: p.checks || [],
+          },
+          players: hostGame.players.map((x) => ({
+            id: x.id,
+            name: x.name,
+            alive: x.alive,
+            host: x.id === hostGame.host,
+            mate: p.role === "mafia" && x.role === "mafia",
+            role: hostGame.phase === "end" ? x.role : null,
+          })),
+        };
+      }
+
+      function broadcast() {
+        if (!hostGame) return;
+
+        hostGame.players.forEach((p) => {
+          const v = onlineView(p);
+          if (p.id === hostGame.host) {
+            state = v;
+            renderOnlineLobby();
+          } else if (p.conn?.open) {
+            p.conn.send({ type: "state", s: v });
+          }
+        });
+      }
+
+      function renderOnlineLobby() {
+        if (!hostGame) return;
+
+        $("#app").innerHTML = `
+    <section class="panel">
+      <div class="eyebrow">PRIVATE ROOM</div>
+      <h1>Комната</h1>
+      <p class="subtitle">Отправь этот код друзьям.</p>
+      <div class="code" onclick="copyRoomCode()">${hostGame.code}</div>
+      <p class="subtitle">${hostGame.players.length} / 7 игроков</p>
+
+      <div class="grid">
+        ${hostGame.players
+          .map(
+            (p) => `
+          <div class="player">
+            <b>${esc(p.name)}</b>
+            <small>${p.id === hostGame.host ? "Создатель" : "Участник"}</small>
+          </div>
+        `,
+          )
+          .join("")}
+        ${Array.from(
+          { length: 7 - hostGame.players.length },
+          () => `
+          <div class="player">
+            <b>Ожидание...</b>
+            <small>Свободное место</small>
+          </div>
+        `,
+        ).join("")}
+      </div>
+
+      <p class="note">
+        ${
+          hostGame.players.length < 7
+            ? "Нужно ещё " + (7 - hostGame.players.length) + " игроков."
+            : "Все семь мест заняты. Можно начинать."
+        }
+      </p>
+
+      <button class="btn" ${hostGame.players.length !== 7 ? "disabled" : ""}
+        onclick="startOnline()">Начать партию</button>
+      <button class="btn ghost" onclick="home()">Выйти</button>
+    </section>
+  `;
+      }
+
+      function copyRoomCode() {
+        navigator.clipboard
+          ?.writeText(hostGame.code)
+          .then(() => toast("Код скопирован"))
+          .catch(() => toast("Код: " + hostGame.code));
+      }
+
+      function startOnline() {
+        if (hostGame.players.length !== 7)
+          return toast("Нужно ровно семь игроков.");
+
+        const roles = makeRoles(7);
+        hostGame.players.forEach((p, i) => {
+          p.role = roles[i];
+          p.alive = true;
+          p.checks = [];
+        });
+
+        hostGame.phase = "night";
+        hostGame.day = 1;
+        hostGame.acts = {};
+        hostGame.votes = {};
+        hostGame.winner = null;
+        hostGame.log = ["🌙 Первая ночь. Город засыпает."];
+        hostGame.announce = "Первая ночь.";
+        broadcast();
+      }
+
+      function handleOnline(d) {
+        const me = hostGame.players.find((p) => p.id === d.pid);
+        if (!me) return;
+
+        if (d.a === "night") {
+          if (
+            hostGame.phase !== "night" ||
+            !me.alive ||
+            !me.role ||
+            !["mafia", "doctor", "sheriff", "maniac"].includes(me.role)
+          )
+            return;
+
+          const target = hostGame.players.find((p) => p.id === d.target);
+          if (!target || !target.alive) return;
+          if (target.id === me.id && me.role !== "doctor") return;
+          if (me.role === "mafia" && target.role === "mafia") return;
+
+          hostGame.acts[me.id] = target.id;
+          onlineAdvance();
+        }
+
+        if (d.a === "vote") {
+          if (hostGame.phase !== "day" || !me.alive) return;
+          if (d.target !== "skip") {
+            const target = hostGame.players.find((p) => p.id === d.target);
+            if (!target || !target.alive || target.id === me.id) return;
+          }
+
+          hostGame.votes[me.id] = d.target;
+          onlineAdvance();
+        }
+
+        if (d.a === "force" && me.id === hostGame.host) {
+          if (hostGame.phase === "night") onlineNightResolve();
+          else if (hostGame.phase === "day") onlineDayResolve();
+        }
+
+        if (d.a === "again" && me.id === hostGame.host) {
+          hostGame.phase = "lobby";
+          hostGame.players.forEach((p) => {
+            p.role = null;
+            p.alive = true;
+            p.checks = [];
+          });
+          hostGame.log = [];
+          hostGame.winner = null;
+          broadcast();
+        }
+
+        broadcast();
+      }
+
+      function onlineAdvance() {
+        const alive = hostGame.players.filter((p) => p.alive);
+
+        if (hostGame.phase === "night") {
+          const required = alive.filter((p) =>
+            ["mafia", "doctor", "sheriff", "maniac"].includes(p.role),
+          );
+          if (required.every((p) => hostGame.acts[p.id])) onlineNightResolve();
+        }
+
+        if (hostGame.phase === "day") {
+          if (alive.every((p) => hostGame.votes[p.id])) onlineDayResolve();
+        }
+      }
+
+      function onlineNightResolve() {
+        const alive = hostGame.players.filter((p) => p.alive);
+        const mafia = alive.filter((p) => p.role === "mafia");
+        const doctor = alive.find((p) => p.role === "doctor");
+        const sheriff = alive.find((p) => p.role === "sheriff");
+        const maniac = alive.find((p) => p.role === "maniac");
+
+        const mafiaTargets = mafia
+          .map((p) => hostGame.acts[p.id])
+          .filter(Boolean);
+        const tally = {};
+        mafiaTargets.forEach((t) => (tally[t] = (tally[t] || 0) + 1));
+
+        let mafiaTarget = null;
+        if (Object.keys(tally).length) {
+          const max = Math.max(...Object.values(tally));
+          mafiaTarget = Object.keys(tally).find((k) => tally[k] === max);
+        }
+
+        const saved = doctor ? hostGame.acts[doctor.id] : null;
+        const soloTarget = maniac ? hostGame.acts[maniac.id] : null;
+
+        if (sheriff && hostGame.acts[sheriff.id]) {
+          const target = hostGame.players.find(
+            (p) => p.id === hostGame.acts[sheriff.id],
+          );
+          if (target)
+            sheriff.checks.push({
+              name: target.name,
+              mafia: target.role === "mafia",
+            });
+        }
+
+        const targets = [...new Set([mafiaTarget, soloTarget].filter(Boolean))];
+        const dead = targets.filter((t) => t !== saved);
+
+        dead.forEach((id) => {
+          const p = hostGame.players.find((x) => x.id === id);
+          if (p) p.alive = false;
+        });
+
+        const names = dead
+          .map((id) => hostGame.players.find((p) => p.id === id)?.name)
+          .filter(Boolean);
+        let msg = names.length
+          ? "Ночью выбыли: " + names.join(", ") + "."
+          : "Ночью никто не выбыл.";
+        if (targets.includes(saved)) msg += " Доктор спас одного из игроков.";
+
+        hostGame.log.push("🌙 " + msg);
+        hostGame.announce = msg;
+
+        if (!checkOnlineWinner()) {
+          hostGame.phase = "day";
+          hostGame.votes = {};
+          hostGame.log.push("☀️ Наступил день. Обсуждение и голосование.");
+        }
+      }
+
+      function onlineDayResolve() {
+        const tally = {};
+
+        Object.values(hostGame.votes).forEach((id) => {
+          if (id === "skip") return;
+          tally[id] = (tally[id] || 0) + 1;
+        });
+
+        const max = Math.max(0, ...Object.values(tally));
+        const top = Object.keys(tally).filter((k) => tally[k] === max);
+
+        let msg = "Голосование завершилось без исключения.";
+
+        if (max > 0 && top.length === 1) {
+          const out = hostGame.players.find((p) => p.id === top[0]);
+          if (out) {
+            out.alive = false;
+            msg = "Город исключил игрока: " + out.name + ".";
+          }
+        }
+
+        hostGame.log.push("☀️ " + msg);
+        hostGame.announce = msg;
+
+        if (!checkOnlineWinner()) {
+          hostGame.day++;
+          hostGame.phase = "night";
+          hostGame.acts = {};
+          hostGame.votes = {};
+          hostGame.announce = "Город засыпает.";
+          hostGame.log.push("🌙 Наступила ночь " + hostGame.day + ".");
+        }
+      }
+
+      function checkOnlineWinner() {
+        const alive = hostGame.players.filter((p) => p.alive);
+        const mafia = alive.filter((p) => p.role === "mafia").length;
+        const solo = alive.some((p) => p.role === "maniac");
+
+        let winner = null;
+        if (mafia === 0 && !solo) winner = "town";
+        else if (mafia === 0 && solo && alive.length <= 2) winner = "maniac";
+        else if (mafia > 0 && mafia >= alive.length - mafia) winner = "mafia";
+
+        if (winner) {
+          hostGame.winner = winner;
+          hostGame.phase = "end";
+          hostGame.announce = WIN_TEXT[winner];
+          hostGame.log.push("🏆 " + WIN_TEXT[winner]);
+          return true;
+        }
+        return false;
+      }
+
+      function renderOnline() {
+        if (!state) return;
+
+        if (state.phase === "lobby") {
+          $("#app").innerHTML = `
+      <section class="panel">
+        <h1>Комната</h1>
+        <div class="code">${state.code}</div>
+        <p class="subtitle">Ожидание участников</p>
+        <div class="grid">
+          ${state.players
+            .map(
+              (p) => `
+            <div class="player"><b>${esc(p.name)}</b><small>Участник</small></div>
+          `,
+            )
+            .join("")}
+        </div>
+      </section>
+    `;
+          return;
+        }
+
+        if (state.phase === "end") {
+          renderOnlineEnd();
+          return;
+        }
+
+        const me = state.me;
+        const night = state.phase === "night";
+        const canNight =
+          night &&
+          me.alive &&
+          ["mafia", "doctor", "sheriff", "maniac"].includes(me.role);
+        const canVote = !night && me.alive;
+        const role = ROLES[me.role];
+
+        $("#app").innerHTML = `
+    <section class="panel">
+      <div class="banner ${state.phase}">
+        ${night ? "🌙 Ночь " + state.day : "☀️ День " + state.day}
+      </div>
+      <p class="subtitle">${esc(state.announce || "")}</p>
+
+      <div class="role-card ${flipped ? "flipped" : ""}" onclick="flipOnlineRole()">
+        <div class="role-inner">
+          <div class="role-face role-front">✦</div>
+          <div class="role-face role-back">
+            <div class="emoji">${role[0]}</div>
+            <h3>${role[1]}</h3>
+            <p>${role[2]}</p>
+          </div>
+        </div>
+      </div>
+      <p class="note">Нажми на карточку, чтобы открыть роль.</p>
+
+      <h2>${night ? "Ночное действие" : "Голосование"}</h2>
+      <div class="grid">
+        ${state.players
+          .map((p) => {
+            const can =
+              p.alive &&
+              p.id !== me.id &&
+              (canNight || canVote) &&
+              !(me.role === "mafia" && p.mate);
+
+            return `
+            <div class="player ${p.alive ? "" : "dead"}
+              ${p.mate ? "mate" : ""} ${selected === p.id ? "selected" : ""}
+              ${can ? "clickable" : ""}"
+              ${can ? `onclick="selectOnline('${p.id}')"` : ""}>
+              <b>${esc(p.name)}</b>
+              <small>${p.mate ? "Союзник мафии" : p.alive ? "В игре" : "Выбыл"}</small>
+            </div>
+          `;
+          })
+          .join("")}
+      </div>
+
+      ${canVote ? `<button class="btn secondary" onclick="selectOnline('skip')">Воздержаться</button>` : ""}
+
+      ${
+        canNight || canVote
+          ? `
+        <button class="btn" onclick="confirmOnline()">
+          ${night ? "Подтвердить действие" : "Подтвердить голос"}
+        </button>
+      `
+          : ""
+      }
+
+      ${me.acted ? `<p class="note">Твой выбор принят. Ожидаем остальных игроков.</p>` : ""}
+      ${!me.alive ? `<p class="note">Ты выбыл из игры.</p>` : ""}
+
+      ${
+        me.host
+          ? `
+        <button class="btn secondary" onclick="forceOnline()">Завершить фазу досрочно</button>
+      `
+          : ""
+      }
+    </section>
+
+    ${
+      me.checks?.length
+        ? `
+      <section class="panel">
+        <h2>Проверки комиссара</h2>
+        ${me.checks
+          .map(
+            (c) => `
+          <p>${esc(c.name)} — <b>${c.mafia ? "Мафия" : "Не мафия"}</b></p>
+        `,
+          )
+          .join("")}
+      </section>
+    `
+        : ""
+    }
+
+    <section class="panel">
+      <h2>Хроника города</h2>
+      <div class="log">${state.log.map((x) => `<div>${esc(x)}</div>`).join("")}</div>
+    </section>
+  `;
+      }
+
+      function selectOnline(id) {
+        selected = id;
+        renderOnline();
+      }
+
+      function confirmOnline() {
+        if (!selected) return toast("Сначала выбери игрока.");
+
+        const action = state.phase === "night" ? "night" : "vote";
+        sendOnline({ a: action, target: selected });
+        selected = null;
+      }
+
+      function sendOnline(d) {
+        if (mode === "host") {
+          handleOnline({ ...d, pid: myId });
+          broadcast();
+        } else if (conn?.open) {
+          conn.send(d);
+        } else {
+          toast("Нет соединения.");
+        }
+      }
+
+      function forceOnline() {
+        if (mode !== "host") return;
+        if (hostGame.phase === "night") onlineNightResolve();
+        if (hostGame.phase === "day") onlineDayResolve();
+        broadcast();
+      }
+
+      function flipOnlineRole() {
+        flipped = !flipped;
+        renderOnline();
+      }
+
+      function renderOnlineEnd() {
+        const roles = state.players
+          .map(
+            (p) => `
+    <div class="player ${p.alive ? "" : "dead"}">
+      <b>${esc(p.name)}</b>
+      <small>${ROLES[p.role]?.[0] || "?"} ${ROLES[p.role]?.[1] || "?"}</small>
+      <small>${p.alive ? "Остался в игре" : "Выбыл"}</small>
+    </div>
+  `,
+          )
+          .join("");
+
+        const me = state.me;
+        $("#app").innerHTML = `
+    <section class="panel winner">
+      <div class="big">🏆</div>
+      <div class="eyebrow">THE CITY HAS SPOKEN</div>
+      <h1>${WIN_TEXT[state.winner]}</h1>
+      <p class="subtitle">Все тайны раскрыты.</p>
+      ${
+        me.host
+          ? `
+        <button class="btn" onclick="againOnline()">Новая партия</button>
+      `
+          : ""
+      }
+      <button class="btn ghost" onclick="home()">В главное меню</button>
+    </section>
+
+    <section class="panel">
+      <h2>Все роли</h2>
+      <div class="grid">${roles}</div>
+    </section>
+
+    <section class="panel">
+      <h2>Хроника</h2>
+      <div class="log">${state.log.map((x) => `<div>${esc(x)}</div>`).join("")}</div>
+    </section>
+  `;
+      }
+
+      function againOnline() {
+        sendOnline({ a: "again" });
+      }
+
+      function home() {
+        clearTimeout(botTimer);
+        try {
+          peer?.destroy();
+        } catch (e) {}
+        peer = null;
+        conn = null;
+        hostGame = null;
+        state = null;
+        mode = null;
+        myId = null;
+        selected = null;
+        flipped = false;
+        botGame = false;
+        renderHome();
+      }
+
+      renderHome();
+    </script>
+  </body>
+</html>
